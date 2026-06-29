@@ -1,0 +1,13 @@
+# Uploaded applicant files (never commit real applicant data)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Local config overrides / secrets
+backend/config.local.php
+*.env
+.env
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp

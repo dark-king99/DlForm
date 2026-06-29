@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intern Bio-Data Form — Digital Liberia 1-Year Internship</title>
+  <meta name="description" content="Digital Liberia Intern Bio-Data Form (DL/IPF/001) — apply for the 1-Year Internship Placement Program." />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="form-page">
+  <!-- CSS-only theme toggle -->
+  <input type="checkbox" id="theme-toggle" aria-hidden="true" />
+
+  <!-- Blurred Digital Liberia logo watermark behind the form -->
+  <div class="form-watermark" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.png" alt="Digital Liberia logo" />
+        <span class="brand-text">
+          <strong>Digital Liberia</strong>
+          <span>Internship Program</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <span class="nav-links" style="display:flex; gap:26px;">
+          <a href="index.html">Home</a>
+          <a href="index.html#tracks">Tracks</a>
+          <a href="index.html#how">How it Works</a>
+        </span>
+        <label class="theme-switch" for="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light and dark mode"></label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-shell">
+    <div class="form-hero">
+      <img src="assets/img/logo.png" alt="Digital Liberia" />
+      <span class="eyebrow">1-Year Internship Placement Application</span>
+      <h1>Intern Bio-Data Form</h1>
+      <p class="ref">Form Reference Number: <strong>DL/IPF/001</strong> &nbsp;·&nbsp; Program Title: Digital Liberia 1-Year Internship Program</p>
+      <p class="confidential">
+        <strong>Confidentiality Notice:</strong> All information provided in this application shall remain
+        confidential and shall be used solely for internship screening, placement, training, and
+        administrative purposes.
+      </p>
+    </div>
+
+    <!-- POSTs to the PHP backend. The MySQL database is intentionally NOT built here. -->
+    <form class="bio-form" action="backend/submit.php" method="POST" enctype="multipart/form-data" autocomplete="on">
+
+      <!-- top meta -->
+      <div class="fieldset">
+        <div class="row row-2">
+          <div class="field">
+            <label for="application_date">Application Date <span class="req">*</span></label>
+            <input type="date" id="application_date" name="application_date" required />
+          </div>
+          <div class="field">
+            <label for="form_number">Form # (office use)</label>
+            <input type="text" id="form_number" name="form_number" placeholder="DL/IPF/001 ___" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 1: APPLICANT INFORMATION ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">1</span> Applicant Information</legend>
+        <div class="row row-3">
+          <div class="field"><label for="first_name">First Name <span class="req">*</span></label><input type="text" id="first_name" name="first_name" required /></div>
+          <div class="field"><label for="middle_name">Middle Name</label><input type="text" id="middle_name" name="middle_name" /></div>
+          <div class="field"><label for="last_name">Last Name <span class="req">*</span></label><input type="text" id="last_name" name="last_name" required /></div>
+        </div>
+
+        <div class="field">
+          <span class="group-label">Gender <span class="req">*</span></span>
+          <div class="inline-choices">
+            <label class="choice"><input type="radio" name="gender" value="Male" required /> Male</label>
+            <label class="choice"><input type="radio" name="gender" value="Female" /> Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="group-label">Date of Birth <span class="req">*</span></span>
+          <div class="row row-3">
+            <input type="number" name="dob_day" min="1" max="31" placeholder="Day" required />
+            <input type="number" name="dob_month" min="1" max="12" placeholder="Month" required />
+            <input type="number" name="dob_year" min="1950" max="2015" placeholder="Year" required />
+          </div>
+          <p class="help">Age is calculated automatically by our team during screening.</p>
+        </div>
+
+        <div class="row row-2">
+          <div class="field"><label for="nationality">Nationality <span class="req">*</span></label><input type="text" id="nationality" name="nationality" required /></div>
+          <div class="field"><label for="county_origin">County / District of Origin <span class="req">*</span></label><input type="text" id="county_origin" name="county_origin" required /></div>
+        </div>
+
+        <div class="field"><label for="residential_address">Residential Address <span class="req">*</span></label><textarea id="residential_address" name="residential_address" required></textarea></div>
+
+        <div class="row row-2">
+          <div class="field"><label for="phone">Phone Number <span class="req">*</span></label><input type="tel" id="phone" name="phone" placeholder="+231 ..." required /></div>
+          <div class="field"><label for="alt_phone">Alternative Phone Number</label><input type="tel" id="alt_phone" name="alt_phone" placeholder="+231 ..." /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="email">Email Address <span class="req">*</span></label><input type="email" id="email" name="email" required /></div>
+          <div class="field"><label for="national_id">National ID / DSSN Number</label><input type="text" id="national_id" name="national_id" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="passport_number">Passport Number (Optional)</label><input type="text" id="passport_number" name="passport_number" /></div>
+          <div class="field"><label for="photo">Passport-Size Photo</label><input type="file" id="photo" name="photo" accept="image/*" /></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 2: EMERGENCY CONTACT / NEXT OF KIN ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">2</span> Emergency Contact / Next of Kin</legend>
+        <div class="row row-2">
+          <div class="field"><label for="ec_name">Full Name <span class="req">*</span></label><input type="text" id="ec_name" name="ec_name" required /></div>
+          <div class="field"><label for="ec_relationship">Relationship <span class="req">*</span></label><input type="text" id="ec_relationship" name="ec_relationship" required /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="ec_phone">Phone Number <span class="req">*</span></label><input type="tel" id="ec_phone" name="ec_phone" required /></div>
+          <div class="field"><label for="ec_alt_phone">Alternative Phone Number</label><input type="tel" id="ec_alt_phone" name="ec_alt_phone" /></div>
+        </div>
+        <div class="field"><label for="ec_address">Residential Address</label><textarea id="ec_address" name="ec_address"></textarea></div>
+      </fieldset>
+
+      <!-- ===== SECTION 3: EDUCATIONAL BACKGROUND ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">3</span> Educational Background</legend>
+        <div class="row row-2">
+          <div class="field">
+            <label for="education_level">Highest Level of Education <span class="req">*</span></label>
+            <select id="education_level" name="education_level" required>
+              <option value="">Select…</option>
+              <option>High School Diploma</option>
+              <option>Certificate</option>
+              <option>Vocational / Technical</option>
+              <option>Associate Degree</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="institution_name">Institution Name <span class="req">*</span></label><input type="text" id="institution_name" name="institution_name" required /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="program_major">Program / Major <span class="req">*</span></label><input type="text" id="program_major" name="program_major" required /></div>
+          <div class="field"><label for="year_completed">Year Completed / Expected Graduation</label><input type="text" id="year_completed" name="year_completed" placeholder="e.g. 2025" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="qualification">Academic Qualification Obtained</label><input type="text" id="qualification" name="qualification" /></div>
+          <div class="field"><label for="gpa">Current GPA / CGPA (Optional)</label><input type="text" id="gpa" name="gpa" /></div>
+        </div>
+        <div class="field">
+          <span class="group-label">Current Student Status</span>
+          <div class="inline-choices">
+            <label class="choice"><input type="radio" name="student_status" value="Full-Time Student" /> Full-Time Student</label>
+            <label class="choice"><input type="radio" name="student_status" value="Part-Time Student" /> Part-Time Student</label>
+            <label class="choice"><input type="radio" name="student_status" value="Graduate" /> Graduate</label>
+            <label class="choice"><input type="radio" name="student_status" value="Not Currently Enrolled" /> Not Currently Enrolled</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 4: INTERNSHIP AVAILABILITY ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">4</span> Internship Availability</legend>
+        <div class="row row-2">
+          <div class="field"><label for="start_date">Preferred Internship Start Date</label><input type="date" id="start_date" name="start_date" /></div>
+          <div class="field"><label for="end_date">Preferred Internship End Date</label><input type="date" id="end_date" name="end_date" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="hours_per_week">Available Hours Per Week</label><input type="number" id="hours_per_week" name="hours_per_week" min="1" max="60" /></div>
+          <div class="field"><label for="travel_time">Estimated Travel Time</label><input type="text" id="travel_time" name="travel_time" placeholder="e.g. 30 minutes" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field">
+            <span class="group-label">Preferred Work Schedule</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="work_schedule" value="Full-Time" /> Full-Time</label>
+              <label class="choice"><input type="radio" name="work_schedule" value="Part-Time" /> Part-Time</label>
+              <label class="choice"><input type="radio" name="work_schedule" value="Flexible" /> Flexible</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="group-label">Can you commute daily to the internship location?</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="can_commute" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="can_commute" value="No" /> No</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 5: INTERNSHIP INTERESTS ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">5</span> Internship Interests</legend>
+        <span class="group-label">Rank Your Preferred Departments</span>
+        <div class="row row-3">
+          <div class="field"><label for="choice_1">1st Choice <span class="req">*</span></label><input type="text" id="choice_1" name="choice_1" required /></div>
+          <div class="field"><label for="choice_2">2nd Choice</label><input type="text" id="choice_2" name="choice_2" /></div>
+          <div class="field"><label for="choice_3">3rd Choice</label><input type="text" id="choice_3" name="choice_3" /></div>
+        </div>
+
+        <div class="field">
+          <span class="group-label">Areas of Interest (check all that apply)</span>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="areas[]" value="Software Development" /> Software Development</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Data Mining & Analytics" /> Data Mining &amp; Analytics</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Database Management Systems" /> Database Management Systems</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Systems Thinking, Innovation & Design" /> Systems Thinking, Innovation &amp; Design</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Artificial Intelligence" /> Artificial Intelligence</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Smart Security Systems" /> Smart Security Systems</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Computer Networking" /> Computer Networking</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Systems Administration" /> Systems Administration</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Website Design & Development" /> Website Design &amp; Development</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Drone Technology" /> Drone Technology</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Technology Infrastructure Management" /> Technology Infrastructure Management</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="GIS, Mapping & Geodesy Science" /> GIS, Mapping &amp; Geodesy Science</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Cybersecurity & ICT Support" /> Cybersecurity &amp; ICT Support</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Graphic Design & Media Production" /> Graphic Design &amp; Media Production</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Administration & Records Management" /> Administration &amp; Records Management</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Marketing & Communications" /> Marketing &amp; Communications</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Project Management & Coordination" /> Project Management &amp; Coordination</label>
+            <label class="choice"><input type="checkbox" name="areas[]" value="Customer Support & Operations" /> Customer Support &amp; Operations</label>
+          </div>
+        </div>
+        <div class="field"><label for="other_area">Other Area of Interest</label><input type="text" id="other_area" name="other_area" /></div>
+        <div class="field"><label for="reason_applying">Reason for Applying</label><textarea id="reason_applying" name="reason_applying"></textarea></div>
+        <div class="row row-2">
+          <div class="field"><label for="career_goals">Career Goals</label><textarea id="career_goals" name="career_goals"></textarea></div>
+          <div class="field"><label for="expectations">What do you expect to gain from this internship?</label><textarea id="expectations" name="expectations"></textarea></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 6: SKILLS & COMPETENCIES ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">6</span> Skills &amp; Competencies</legend>
+        <div class="row row-2">
+          <div class="field"><label for="computer_skills">Computer Skills</label><textarea id="computer_skills" name="computer_skills"></textarea></div>
+          <div class="field"><label for="technical_skills">Technical Skills</label><textarea id="technical_skills" name="technical_skills"></textarea></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="software_proficiency">Software Proficiency</label><textarea id="software_proficiency" name="software_proficiency"></textarea></div>
+          <div class="field"><label for="communication_skills">Communication Skills</label><textarea id="communication_skills" name="communication_skills"></textarea></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="leadership_experience">Leadership Experience</label><textarea id="leadership_experience" name="leadership_experience"></textarea></div>
+          <div class="field"><label for="teamwork_experience">Teamwork Experience</label><textarea id="teamwork_experience" name="teamwork_experience"></textarea></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="language_skills">Language Skills</label><input type="text" id="language_skills" name="language_skills" placeholder="e.g. English, French" /></div>
+          <div class="field"><label for="previous_internship">Previous Internship Experience</label><textarea id="previous_internship" name="previous_internship"></textarea></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="volunteer_experience">Volunteer Experience</label><textarea id="volunteer_experience" name="volunteer_experience"></textarea></div>
+          <div class="field"><label for="certifications">Relevant Certifications / Trainings</label><textarea id="certifications" name="certifications"></textarea></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 7: DIGITAL SKILLS SELF-ASSESSMENT ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">7</span> Digital Skills Self-Assessment</legend>
+        <div class="row row-2">
+          <div class="field">
+            <span class="group-label">Microsoft Word</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="skill_word" value="Beginner" /> Beginner</label>
+              <label class="choice"><input type="radio" name="skill_word" value="Intermediate" /> Intermediate</label>
+              <label class="choice"><input type="radio" name="skill_word" value="Advanced" /> Advanced</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="group-label">Graphic Design</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="skill_graphic" value="Beginner" /> Beginner</label>
+              <label class="choice"><input type="radio" name="skill_graphic" value="Intermediate" /> Intermediate</label>
+              <label class="choice"><input type="radio" name="skill_graphic" value="Advanced" /> Advanced</label>
+            </div>
+          </div>
+        </div>
+        <div class="row row-2">
+          <div class="field">
+            <span class="group-label">Programming / Coding</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="skill_programming" value="Beginner" /> Beginner</label>
+              <label class="choice"><input type="radio" name="skill_programming" value="Intermediate" /> Intermediate</label>
+              <label class="choice"><input type="radio" name="skill_programming" value="Advanced" /> Advanced</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="group-label">Database Management</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="skill_database" value="Beginner" /> Beginner</label>
+              <label class="choice"><input type="radio" name="skill_database" value="Intermediate" /> Intermediate</label>
+              <label class="choice"><input type="radio" name="skill_database" value="Advanced" /> Advanced</label>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="max-width:50%;">
+          <span class="group-label">Networking</span>
+          <div class="inline-choices">
+            <label class="choice"><input type="radio" name="skill_networking" value="Beginner" /> Beginner</label>
+            <label class="choice"><input type="radio" name="skill_networking" value="Intermediate" /> Intermediate</label>
+            <label class="choice"><input type="radio" name="skill_networking" value="Advanced" /> Advanced</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 8: TECHNOLOGY & INTERNET ACCESS ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">8</span> Technology &amp; Internet Access</legend>
+        <div class="row row-2">
+          <div class="field">
+            <span class="group-label">Do you own a personal Laptop?</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="own_laptop" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="own_laptop" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="group-label">Do you own a Desktop Computer?</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="own_desktop" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="own_desktop" value="No" /> No</label>
+            </div>
+          </div>
+        </div>
+        <div class="row row-2">
+          <div class="field">
+            <span class="group-label">Do you own a Smartphone?</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="own_smartphone" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="own_smartphone" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="group-label">Do you have Reliable Internet Access?</span>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="reliable_internet" value="Yes" /> Yes</label>
+              <label class="choice"><input type="radio" name="reliable_internet" value="No" /> No</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 9: PROFESSIONAL / ACADEMIC REFERENCES ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">9</span> Professional / Academic References</legend>
+        <h4 style="color:var(--dl-red); margin-top:4px;">Reference #1</h4>
+        <div class="row row-2">
+          <div class="field"><label for="ref1_name">Name</label><input type="text" id="ref1_name" name="ref1_name" /></div>
+          <div class="field"><label for="ref1_title">Position / Title</label><input type="text" id="ref1_title" name="ref1_title" /></div>
+        </div>
+        <div class="row row-3">
+          <div class="field"><label for="ref1_org">Organization / Institution</label><input type="text" id="ref1_org" name="ref1_org" /></div>
+          <div class="field"><label for="ref1_phone">Phone Number</label><input type="tel" id="ref1_phone" name="ref1_phone" /></div>
+          <div class="field"><label for="ref1_email">Email Address</label><input type="email" id="ref1_email" name="ref1_email" /></div>
+        </div>
+        <h4 style="color:var(--dl-red);">Reference #2</h4>
+        <div class="row row-2">
+          <div class="field"><label for="ref2_name">Name</label><input type="text" id="ref2_name" name="ref2_name" /></div>
+          <div class="field"><label for="ref2_title">Position / Title</label><input type="text" id="ref2_title" name="ref2_title" /></div>
+        </div>
+        <div class="row row-3">
+          <div class="field"><label for="ref2_org">Organization / Institution</label><input type="text" id="ref2_org" name="ref2_org" /></div>
+          <div class="field"><label for="ref2_phone">Phone Number</label><input type="tel" id="ref2_phone" name="ref2_phone" /></div>
+          <div class="field"><label for="ref2_email">Email Address</label><input type="email" id="ref2_email" name="ref2_email" /></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 10: SPECIAL ACCOMMODATION ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">10</span> Special Accommodation Requirements</legend>
+        <div class="field">
+          <span class="group-label">Do you require any accommodation to effectively perform internship duties?</span>
+          <div class="inline-choices">
+            <label class="choice"><input type="radio" name="needs_accommodation" value="Yes" /> Yes</label>
+            <label class="choice"><input type="radio" name="needs_accommodation" value="No" /> No</label>
+          </div>
+        </div>
+        <div class="field"><label for="accommodation_details">If yes, please specify</label><textarea id="accommodation_details" name="accommodation_details"></textarea></div>
+      </fieldset>
+
+      <!-- ===== SECTION 11: PROFESSIONAL LINKS ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">11</span> Professional Links</legend>
+        <div class="row row-2">
+          <div class="field"><label for="linkedin">LinkedIn</label><input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/…" /></div>
+          <div class="field"><label for="github">GitHub</label><input type="url" id="github" name="github" placeholder="https://github.com/…" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label for="portfolio">Portfolio Website</label><input type="url" id="portfolio" name="portfolio" placeholder="https://…" /></div>
+          <div class="field"><label for="facebook">Facebook Profile (Optional)</label><input type="url" id="facebook" name="facebook" /></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 12: SUPPORTING DOCUMENTS CHECKLIST ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">12</span> Supporting Documents Checklist</legend>
+        <span class="group-label">Please confirm the documents you are attaching / will provide:</span>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="documents[]" value="Recent Passport-Size Photo" /> Recent Passport-Size Photo</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="Resume / CV" /> Resume / Curriculum Vitae (CV)</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="Academic Transcript" /> Academic Transcript</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="Academic Certificate" /> Academic Certificate</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="National ID / Passport / Voter ID" /> National ID / Passport / Voter ID</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="Recommendation Letter" /> Recommendation Letter</label>
+          <label class="choice"><input type="checkbox" name="documents[]" value="Additional Supporting Documents" /> Additional Supporting Documents</label>
+        </div>
+        <div class="field" style="margin-top:14px;"><label for="additional_docs">Specify Additional Documents</label><input type="text" id="additional_docs" name="additional_docs" /></div>
+        <div class="field">
+          <label for="document_upload">Upload Documents (PDF / images — optional)</label>
+          <input type="file" id="document_upload" name="document_upload[]" accept=".pdf,image/*" multiple />
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 13: INTERN AGREEMENT ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">13</span> Intern Agreement</legend>
+        <p style="color:var(--text-soft); margin-top:0;">I understand and agree that:</p>
+        <ul class="agreement-list">
+          <li>Attendance and punctuality are required throughout the internship period.</li>
+          <li>I will comply with all Digital Liberia policies, procedures, and professional standards.</li>
+          <li>I will maintain confidentiality regarding all organizational information.</li>
+          <li>My performance may be evaluated periodically.</li>
+          <li>Successful completion of the internship does not guarantee employment.</li>
+        </ul>
+        <div class="row row-2">
+          <div class="field"><label for="applicant_initials">Applicant Initials <span class="req">*</span></label><input type="text" id="applicant_initials" name="applicant_initials" maxlength="6" required /></div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <label class="consent-box"><input type="checkbox" name="agree_terms" value="Yes" required /> I have read and agree to the Intern Agreement above.</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 14: DATA PRIVACY CONSENT ===== -->
+      <fieldset class="fieldset">
+        <legend class="legend"><span class="sec-no">14</span> Data Privacy Consent</legend>
+        <label class="consent-box" style="margin-bottom:14px;">
+          <input type="checkbox" name="certify_true" value="Yes" required />
+          I certify that all information provided in this application is true and complete to the best of my knowledge.
+        </label>
+        <label class="consent-box" style="margin-bottom:18px;">
+          <input type="checkbox" name="consent_data" value="Yes" required />
+          I consent to Digital Liberia collecting, storing, and processing my personal information solely for
+          internship recruitment, placement, training, monitoring, and administrative purposes.
+        </label>
+        <div class="row row-2">
+          <div class="field"><label for="applicant_signature">Applicant Signature (type full name) <span class="req">*</span></label><input type="text" id="applicant_signature" name="applicant_signature" required /></div>
+          <div class="field"><label for="signature_date">Date <span class="req">*</span></label><input type="date" id="signature_date" name="signature_date" required /></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECTION 15: FOR OFFICIAL USE ONLY (disabled) ===== -->
+      <fieldset class="fieldset official">
+        <legend class="legend"><span class="sec-no">15</span> For Official Use Only</legend>
+        <p class="help" style="margin-top:0;">This section is completed by Digital Liberia staff and is shown here for reference only.</p>
+        <div class="row row-3">
+          <div class="field"><label>Date Received</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Application Number</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Reviewer Name</label><input type="text" disabled placeholder="—" /></div>
+        </div>
+        <div class="row row-2">
+          <div class="field"><label>Interview Date</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Assigned Department</label><input type="text" disabled placeholder="—" /></div>
+        </div>
+        <span class="group-label">Evaluation Scorecard (out of 100)</span>
+        <div class="row row-3">
+          <div class="field"><label>Academic Qualification / 20</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Technical Skills / 20</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Communication Skills / 20</label><input type="text" disabled placeholder="—" /></div>
+        </div>
+        <div class="row row-3">
+          <div class="field"><label>Interview Performance / 20</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Overall Suitability / 20</label><input type="text" disabled placeholder="—" /></div>
+          <div class="field"><label>Total Score / 100</label><input type="text" disabled placeholder="—" /></div>
+        </div>
+      </fieldset>
+
+      <!-- ===== ACTIONS ===== -->
+      <div class="form-actions">
+        <button type="reset" class="btn btn-ghost btn-lg">Clear Form</button>
+        <button type="submit" class="btn btn-primary btn-lg">Submit Application →</button>
+      </div>
+      <p class="help" style="text-align:center; margin-top:18px;">
+        By submitting, your data is processed confidentially per the Digital Liberia Data Privacy Consent above.
+      </p>
+    </form>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:0; margin:0; padding:0;">
+        © 2026 Digital Liberia, Inc. · 19th Street Sinkor, Coleman Avenue, Monrovia, Liberia · info@digitalliberia.com · Form Ref. DL/IPF/001
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

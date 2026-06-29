@@ -1,0 +1,548 @@
+/* ============================================================
+   Digital Liberia — Internship Placement Program
+   Global Stylesheet (HTML + CSS only)
+   Theme: Light / Dark mode + Digital Liberia Red & Blue
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Brand colours (from the Digital Liberia logo) */
+  --dl-red: #d8232a;
+  --dl-red-dark: #b01a20;
+  --dl-blue: #1b2a78;
+  --dl-blue-dark: #111c54;
+  --dl-blue-light: #2f44b8;
+
+  /* Light theme surfaces */
+  --bg: #f4f6fb;
+  --bg-soft: #eef1f9;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --text: #16203a;
+  --text-soft: #4a5572;
+  --text-muted: #76819e;
+  --border: #e2e6f1;
+  --shadow: 0 10px 30px rgba(27, 42, 120, 0.10);
+  --shadow-sm: 0 4px 14px rgba(27, 42, 120, 0.08);
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, var(--dl-blue) 0%, var(--dl-blue-light) 55%, var(--dl-red) 130%);
+  --grad-red-blue: linear-gradient(120deg, var(--dl-red), var(--dl-blue));
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --maxw: 1160px;
+  --header-h: 72px;
+}
+
+/* ---------- Reusable dark palette ---------- */
+/* The dark tokens live in one custom property block so both the manual
+   toggle and the system-preference default can apply them identically. */
+:root {
+  --dl-dark-bg: #0b1024;
+  --dl-dark-bg-soft: #0e1430;
+  --dl-dark-surface: #141b3a;
+  --dl-dark-surface-2: #1a2249;
+  --dl-dark-text: #eef1fb;
+  --dl-dark-text-soft: #c2c9e6;
+  --dl-dark-text-muted: #8b95bf;
+  --dl-dark-border: #28315e;
+  --dl-dark-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  --dl-dark-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Apply the dark palette to <body> (so its own background switches too,
+   and every descendant inherits the new tokens). */
+.dl-dark {
+  --bg: var(--dl-dark-bg);
+  --bg-soft: var(--dl-dark-bg-soft);
+  --surface: var(--dl-dark-surface);
+  --surface-2: var(--dl-dark-surface-2);
+  --text: var(--dl-dark-text);
+  --text-soft: var(--dl-dark-text-soft);
+  --text-muted: var(--dl-dark-text-muted);
+  --border: var(--dl-dark-border);
+  --shadow: var(--dl-dark-shadow);
+  --shadow-sm: var(--dl-dark-shadow-sm);
+}
+
+/* ---------- Manual theme toggle (HTML + CSS only) ----------
+   #theme-toggle is a hidden checkbox at the top of <body>. The <label>
+   .theme-switch flips it. `:has()` lets <body> react to the checkbox so
+   the WHOLE page (including the body background) switches deterministically.
+   Unchecked = LIGHT, checked = DARK — independent of the OS setting.       */
+#theme-toggle { display: none; }
+
+body:has(#theme-toggle:checked) {
+  --bg: var(--dl-dark-bg);
+  --bg-soft: var(--dl-dark-bg-soft);
+  --surface: var(--dl-dark-surface);
+  --surface-2: var(--dl-dark-surface-2);
+  --text: var(--dl-dark-text);
+  --text-soft: var(--dl-dark-text-soft);
+  --text-muted: var(--dl-dark-text-muted);
+  --border: var(--dl-dark-border);
+  --shadow: var(--dl-dark-shadow);
+  --shadow-sm: var(--dl-dark-shadow-sm);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background .35s ease, color .35s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--dl-blue-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5em; color: var(--text); }
+
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+/* ============================================================
+   Header / Navigation
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+}
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 42px; height: 42px; border-radius: 9px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-text strong { font-size: 1.02rem; color: var(--text); }
+.brand-text span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dl-red); font-weight: 600; }
+
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { color: var(--text-soft); font-weight: 500; font-size: .95rem; }
+.nav a:hover { color: var(--dl-red); text-decoration: none; }
+
+/* Theme toggle (label that flips the checkbox) */
+.theme-switch {
+  cursor: pointer; user-select: none;
+  width: 58px; height: 30px; border-radius: 30px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  position: relative; display: inline-flex; align-items: center;
+  transition: background .3s ease;
+  flex: none;
+}
+.theme-switch::before { /* knob */
+  content: "☀";
+  position: absolute; left: 3px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--grad-red-blue); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; transition: left .3s ease, content .3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+body:has(#theme-toggle:checked) .theme-switch::before { left: 31px; content: "🌙"; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 26px; border-radius: 999px;
+  font-weight: 600; font-size: .98rem; cursor: pointer;
+  border: 1px solid transparent; transition: transform .18s ease, box-shadow .2s ease, background .2s;
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-primary { background: var(--grad-red-blue); color: #fff; box-shadow: 0 8px 22px rgba(216,35,42,.30); }
+.btn-primary:hover { box-shadow: 0 12px 28px rgba(27,42,120,.38); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--dl-red); color: var(--dl-red); }
+.btn-lg { padding: 16px 34px; font-size: 1.05rem; }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 86px 0 72px;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(216,35,42,.14), transparent 60%),
+    radial-gradient(900px 600px at 92% 0%, rgba(27,42,120,.18), transparent 60%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: color-mix(in srgb, var(--dl-red) 12%, transparent);
+  color: var(--dl-red); font-weight: 600; font-size: .82rem;
+  padding: 7px 15px; border-radius: 999px; letter-spacing: .04em;
+  border: 1px solid color-mix(in srgb, var(--dl-red) 28%, transparent);
+}
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin: 18px 0 16px; }
+.hero h1 .accent { background: var(--grad-red-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 1.12rem; color: var(--text-soft); max-width: 560px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+.hero-stats { display: flex; gap: 34px; margin-top: 40px; flex-wrap: wrap; }
+.hero-stats .stat strong { display: block; font-size: 1.9rem; background: var(--grad-red-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-stats .stat span { font-size: .85rem; color: var(--text-muted); }
+
+/* Hero visual card */
+.hero-card {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 24px; padding: 30px; box-shadow: var(--shadow);
+  animation: floatY 6s ease-in-out infinite;
+}
+.hero-card img.logo-big { width: 120px; margin: 0 auto 14px; filter: drop-shadow(0 8px 18px rgba(27,42,120,.25)); }
+.hero-card h3 { text-align: center; }
+.hero-card .pill-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.hero-card .pill { font-size: .78rem; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft); }
+
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* ============================================================
+   Section scaffolding
+   ============================================================ */
+section.block { padding: 72px 0; }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 46px; }
+.section-head .eyebrow { margin-bottom: 14px; }
+.section-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.section-head p { color: var(--text-soft); font-size: 1.05rem; }
+
+/* Reveal-on-scroll-ish entrance (CSS only, plays on load) */
+.reveal { animation: rise .7s ease both; }
+.reveal:nth-child(2){ animation-delay:.08s } .reveal:nth-child(3){ animation-delay:.16s }
+.reveal:nth-child(4){ animation-delay:.24s } .reveal:nth-child(5){ animation-delay:.32s }
+.reveal:nth-child(6){ animation-delay:.4s }
+@keyframes rise { from { opacity:0; transform: translateY(22px);} to { opacity:1; transform:none; } }
+
+/* Feature / step / area cards */
+.grid { display: grid; gap: 22px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px;
+  box-shadow: var(--shadow-sm); transition: transform .22s ease, box-shadow .22s ease, border-color .22s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--dl-red) 35%, var(--border)); }
+.card .ic {
+  width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 16px; background: var(--grad-red-blue); color: #fff;
+}
+.card h3 { font-size: 1.15rem; }
+.card p { color: var(--text-soft); font-size: .96rem; margin: 0; }
+
+/* numbered steps */
+.step .num {
+  width: 46px; height: 46px; border-radius: 50%; font-weight: 700; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  color: #fff; background: var(--grad-red-blue);
+}
+
+/* Areas of interest chips */
+.areas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.area-chip {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 11px 18px; border-radius: 999px; font-weight: 500; font-size: .92rem;
+  color: var(--text-soft); transition: all .2s ease;
+}
+.area-chip:hover { color: #fff; background: var(--grad-red-blue); border-color: transparent; transform: translateY(-3px); }
+.area-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dl-red); }
+.area-chip:hover .dot { background: #fff; }
+
+/* CTA banner */
+.cta-banner {
+  background: var(--grad-brand); color: #fff; border-radius: 26px;
+  padding: 56px 40px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-banner h2 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.cta-banner p { color: rgba(255,255,255,.9); max-width: 620px; margin: 0 auto 26px; }
+.cta-banner .btn-primary { background: #fff; color: var(--dl-blue); }
+.cta-banner .btn-primary:hover { background: #fff; }
+.cta-banner::after {
+  content:""; position:absolute; width: 360px; height: 360px; border-radius: 50%;
+  background: rgba(255,255,255,.10); top: -120px; right: -80px;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 52px 0 26px; margin-top: 10px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 34px; }
+.footer-grid h4 { font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dl-red); }
+.footer-grid a, .footer-grid p { color: var(--text-soft); font-size: .92rem; display: block; margin-bottom: 8px; }
+.footer-bottom { border-top: 1px solid var(--border); margin-top: 34px; padding-top: 20px; text-align: center; color: var(--text-muted); font-size: .85rem; }
+
+/* ============================================================
+   FORM PAGE  (Intern Bio-Data Form)
+   ============================================================ */
+.form-page { position: relative; }
+
+/* Blurred watermark logo behind the whole form */
+.form-watermark {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("../img/logo-watermark.png");
+  background-repeat: no-repeat; background-position: center 46%;
+  background-size: min(620px, 72vw);
+  opacity: .12; filter: blur(2px);
+}
+body:has(#theme-toggle:checked) .form-watermark { opacity: .08; }
+
+.form-shell { position: relative; z-index: 1; padding: 40px 0 80px; }
+
+.form-hero {
+  text-align: center; padding: 40px 22px 10px; position: relative; z-index: 1;
+}
+.form-hero img { width: 78px; margin: 0 auto 14px; }
+.form-hero h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+.form-hero .ref { color: var(--text-muted); font-size: .9rem; }
+.confidential {
+  max-width: 760px; margin: 22px auto 0; background: color-mix(in srgb, var(--dl-blue) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--dl-blue) 24%, var(--border));
+  border-left: 5px solid var(--dl-blue); border-radius: 12px; padding: 14px 18px;
+  font-size: .9rem; color: var(--text-soft); text-align: left;
+}
+
+form.bio-form { max-width: 880px; margin: 26px auto 0; position: relative; z-index: 1; }
+
+.fieldset {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 26px 26px 10px; margin-bottom: 26px; box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(3px);
+}
+.fieldset > legend, .legend {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  font-size: 1.12rem; font-weight: 700; color: var(--text);
+  padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+}
+.legend .sec-no {
+  width: 34px; height: 34px; flex: none; border-radius: 9px; font-size: .9rem;
+  display: flex; align-items: center; justify-content: center; color: #fff; background: var(--grad-red-blue);
+}
+
+.field { margin-bottom: 18px; }
+.field label, .group-label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 7px; color: var(--text-soft); }
+.field label .req { color: var(--dl-red); }
+
+input, select, textarea {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  transition: border-color .2s, box-shadow .2s; font-size: .96rem;
+}
+textarea { resize: vertical; min-height: 92px; }
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--dl-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dl-red) 18%, transparent);
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+.row { display: grid; gap: 16px; }
+.row-2 { grid-template-columns: 1fr 1fr; }
+.row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* checkbox & radio groups */
+.choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.choice {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+  cursor: pointer; font-size: .92rem; color: var(--text-soft); transition: all .18s;
+}
+.choice:hover { border-color: var(--dl-red); }
+.choice input { width: auto; accent-color: var(--dl-red); }
+.inline-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.inline-choices .choice { flex: 0 0 auto; }
+
+.help { font-size: .82rem; color: var(--text-muted); margin-top: 6px; }
+
+/* scorecard / official-use disabled look */
+.official { opacity: .85; }
+.official input { background: var(--surface-2); }
+
+.form-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+.consent-box { display: flex; gap: 12px; align-items: flex-start; font-size: .92rem; color: var(--text-soft); }
+.consent-box input { width: auto; margin-top: 4px; accent-color: var(--dl-red); }
+
+.agreement-list { margin: 0 0 14px; padding-left: 20px; color: var(--text-soft); font-size: .93rem; }
+.agreement-list li { margin-bottom: 6px; }
+
+/* Notice / alert (used by PHP result page too) */
+.notice { max-width: 760px; margin: 26px auto; padding: 18px 22px; border-radius: 12px; font-size: .95rem; }
+.notice-success { background: #e7f7ee; color: #146c43; border: 1px solid #9be3bd; }
+.notice-error { background: #fdeaea; color: #b02a37; border: 1px solid #f3b6bb; }
+
+/* ============================================================
+   ANIMATIONS & INTERACTIONS  (progressive enhancement)
+   ============================================================ */
+
+/* ----- Scroll progress bar ----- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100;
+  background: var(--grad-red-blue);
+  transform: scaleX(0); transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ----- Sticky header shrinks on scroll ----- */
+.site-header { transition: height .3s ease, box-shadow .3s ease, background .3s ease; }
+.site-header.scrolled { height: 60px; box-shadow: var(--shadow-sm); }
+
+/* ----- Custom cursor follower (fine pointers only) ----- */
+.cursor-dot, .cursor-ring { display: none; }
+@media (pointer: fine) {
+  .js .cursor-dot, .js .cursor-ring {
+    display: block; position: fixed; top: 0; left: 0; z-index: 9999;
+    border-radius: 50%; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease, width .25s ease, height .25s ease,
+                            margin .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .js .cursor-dot {
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    background: var(--grad-red-blue);
+  }
+  .js .cursor-ring {
+    width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    border: 2px solid color-mix(in srgb, var(--dl-red) 60%, transparent);
+    will-change: transform;
+  }
+  .js.cursor-active .cursor-dot,
+  .js.cursor-active .cursor-ring { opacity: 1; }
+  /* grow + recolour over interactive targets */
+  .js.cursor-hover .cursor-ring {
+    width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-color: color-mix(in srgb, var(--dl-blue-light) 70%, transparent);
+    background: color-mix(in srgb, var(--dl-blue-light) 10%, transparent);
+  }
+  .js.cursor-down .cursor-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  /* hide native cursor jitter only over big hero, keep usable elsewhere */
+}
+
+/* ----- Cursor-reactive hero blobs ----- */
+.hero { position: relative; }
+.hero .container { position: relative; z-index: 2; }
+.hero-blob {
+  position: absolute; z-index: 0; border-radius: 50%;
+  filter: blur(46px); opacity: .55; pointer-events: none; will-change: transform;
+}
+.hero-blob.b1 {
+  width: 300px; height: 300px; top: -50px; left: -70px;
+  background: radial-gradient(circle, var(--dl-red), transparent 70%);
+  animation: blobFloat 9s ease-in-out infinite;
+}
+.hero-blob.b2 {
+  width: 360px; height: 360px; bottom: -90px; right: -60px;
+  background: radial-gradient(circle, var(--dl-blue-light), transparent 70%);
+  animation: blobFloat 12s ease-in-out infinite reverse;
+}
+@keyframes blobFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 24px -28px; }
+}
+
+/* ----- Hero content entrance ----- */
+.js .hero-in { opacity: 0; transform: translateY(24px); animation: heroIn .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes heroIn { to { opacity: 1; transform: none; } }
+
+/* ----- Animated gradient on the headline accent ----- */
+.hero h1 .accent { background-size: 220% auto; animation: hueSlide 6s ease-in-out infinite; }
+@keyframes hueSlide { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+
+/* ----- Scroll-reveal (only hidden when JS is on) ----- */
+.js .reveal-on-scroll {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.js .reveal-on-scroll.rs-left { transform: translateX(-44px); }
+.js .reveal-on-scroll.rs-right { transform: translateX(44px); }
+.js .reveal-on-scroll.rs-scale { transform: scale(.85); }
+.js .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+
+/* ----- Richer hover animations ----- */
+/* Button shine sweep */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; top: 0; left: -130%; width: 55%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg); transition: left .6s ease; pointer-events: none;
+}
+.btn:hover::after { left: 150%; }
+.btn:active { transform: translateY(0) scale(.97); }
+
+/* Nav underline grow */
+.nav a { position: relative; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 0;
+  background: var(--grad-red-blue); border-radius: 2px; transition: width .25s ease;
+}
+.nav a:hover::after { width: 100%; }
+
+/* Card icon bounce + sheen on hover */
+.card .ic { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.card:hover .ic { transform: translateY(-5px) rotate(-7deg) scale(1.1); }
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
+              color-mix(in srgb, var(--dl-red) 14%, transparent), transparent 45%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.card:hover::before { opacity: 1; }
+
+/* Step number spin */
+.step:hover .num { animation: pop .5s ease; }
+@keyframes pop { 0% { transform: scale(1);} 40% { transform: scale(1.18) rotate(8deg);} 100% { transform: scale(1);} }
+
+/* Stat hover lift */
+.hero-stats .stat { transition: transform .25s ease; cursor: default; }
+.hero-stats .stat:hover { transform: translateY(-5px); }
+
+/* Logo gentle pulse on hover */
+.hero-card .logo-big { transition: transform .4s ease, filter .4s ease; }
+.hero-card:hover .logo-big { transform: scale(1.06) rotate(3deg); filter: drop-shadow(0 12px 24px rgba(216,35,42,.35)); }
+
+/* CTA banner button gentle pulse */
+.cta-banner .btn-primary { animation: ctaPulse 2.6s ease-in-out infinite; }
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.0); }
+  50% { box-shadow: 0 0 0 10px rgba(255,255,255,.10); }
+}
+
+/* Eyebrow shimmer */
+.eyebrow { transition: transform .25s ease; }
+.eyebrow:hover { transform: translateY(-2px); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { max-width: 420px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .nav .nav-links { display: none; }
+  .grid-4, .grid-3, .grid-2,
+  .row-2, .row-3, .choice-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section.block { padding: 52px 0; }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+  /* Keep all content fully visible (never trapped behind an entrance animation) */
+  .js .reveal-on-scroll, .js .hero-in { opacity: 1 !important; transform: none !important; }
+  /* Disable purely decorative motion layers */
+  .cursor-dot, .cursor-ring, .scroll-progress, .hero-blob { display: none !important; }
+}
